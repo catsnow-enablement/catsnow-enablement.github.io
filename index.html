@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simpro & Precision: A Partnership for Growth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Strategic Growth (Warm neutrals with a professional blue accent) -->
+    <!-- Application Structure Plan: A single-page, top-down narrative dashboard. The structure guides the user through a story: 1. Acknowledgment of their success (Hero). 2. Identification of the core problem (The 'Growth Ceiling'). 3. Presentation of the solution (The Simpro Operating System). 4. Proof of value via interactive data (Quantifiable Impact/ROI). 5. Reinforcement of the long-term relationship (Partnership for the Future). This thematic, storytelling structure was chosen over a literal MEDDIC or persona-based layout because it directly mirrors a persuasive business case, making it more intuitive and compelling for an executive audience like Bob and Leslie Roe. User flow is a simple vertical scroll, with a sticky navigation for quick access to key value sections. -->
+    <!-- Visualization & Content Choices: 1. **ROI Metrics**: Goal: Compare before/after states to prove value. Viz: Interactive bar and donut charts (Chart.js). Interaction: Hover tooltips with detailed data. Justification: Charts provide a quick, powerful visualization of financial impact, essential for the Economic Buyer. 2. **Pain Points/Solutions**: Goal: Organize and connect problems to solutions. Viz: Interactive HTML/CSS cards (Tailwind). Interaction: Click-to-reveal toggles showing the Simpro solution for each identified pain. Justification: This interactive discovery is more engaging than a static list and allows users to explore the areas most relevant to them. 3. **Process Flow**: Goal: Illustrate the end-to-end workflow. Viz: A static, visually styled diagram using HTML/CSS/Tailwind. Justification: A simple visual guide to orient the user to how Simpro covers the entire business process. CONFIRMATION: NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #212529;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #0d6efd;
+        }
+        .nav-link.active {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+        }
+        .pain-card-front {
+            transform: rotateY(0deg);
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+        }
+        .pain-card-back {
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+        }
+        .pain-card.is-flipped .pain-card-front {
+            transform: rotateY(-180deg);
+        }
+        .pain-card.is-flipped .pain-card-back {
+            transform: rotateY(0deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg shadow-sm z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-gray-800">Simpro <span class="text-blue-600">&</span> Precision</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#challenge" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">The Challenge</a>
+                        <a href="#solution" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">The Solution</a>
+                        <a href="#impact" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Business Impact</a>
+                        <a href="#partnership" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Our Partnership</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-white py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">Powering Your Next Stage of Growth</h1>
+                <p class="mt-6 text-lg sm:text-xl leading-8 text-gray-600 max-w-3xl mx-auto">Your 20-year commitment to excellence has built a market leader. Let's build the operational foundation to power your next 20 years of growth, distinction, and "Customers for Life."</p>
+                <div class="mt-10 flex items-center justify-center gap-x-6">
+                    <a href="#challenge" class="rounded-md bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Discover The Impact</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenge" class="py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-base font-semibold leading-7 text-blue-600">The Challenge</h2>
+                    <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">You've Reached a "Growth Ceiling"</p>
+                    <p class="mt-6 text-lg leading-8 text-gray-600">Your success has created operational complexity that the systems that got you here can no longer support efficiently. This friction is a natural sign that you've outgrown your current infrastructure.</p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="pain-card-container" style="perspective: 1000px;">
+                        <div class="pain-card relative w-full h-64 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                            <div class="pain-card-front absolute w-full h-full bg-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center justify-center">
+                                <div class="text-3xl mb-4">⚙️</div>
+                                <h3 class="text-lg font-semibold text-gray-900">Operational Drag</h3>
+                                <p class="mt-2 text-sm text-gray-600">Daily chaos from managing 50+ employees across four trades with disconnected, paper-based workflows.</p>
+                            </div>
+                            <div class="pain-card-back absolute w-full h-full bg-blue-600 text-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center justify-center">
+                                <h3 class="text-lg font-semibold">The Simpro Solution</h3>
+                                <p class="mt-2 text-sm">A single source of truth connecting office to field, eliminating "double work" and lost information.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pain-card-container" style="perspective: 1000px;">
+                        <div class="pain-card relative w-full h-64 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                            <div class="pain-card-front absolute w-full h-full bg-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center justify-center">
+                                <div class="text-3xl mb-4">💰</div>
+                                <h3 class="text-lg font-semibold text-gray-900">Financial Drag</h3>
+                                <p class="mt-2 text-sm text-gray-600">Constrained cash flow from slow invoicing and payment cycles often exceeding 60+ days.</p>
+                            </div>
+                            <div class="pain-card-back absolute w-full h-full bg-blue-600 text-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center justify-center">
+                                <h3 class="text-lg font-semibold">The Simpro Solution</h3>
+                                <p class="mt-2 text-sm">Automated invoicing and online payments to cut payment cycles in half and accelerate cash flow.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pain-card-container" style="perspective: 1000px;">
+                        <div class="pain-card relative w-full h-64 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                            <div class="pain-card-front absolute w-full h-full bg-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center justify-center">
+                                <div class="text-3xl mb-4">📈</div>
+                                <h3 class="text-lg font-semibold text-gray-900">Strategic Drag</h3>
+                                <p class="mt-2 text-sm text-gray-600">Ambitious growth goals are capped by the very operational bottlenecks that once fueled your success.</p>
+                            </div>
+                            <div class="pain-card-back absolute w-full h-full bg-blue-600 text-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center justify-center">
+                                <h3 class="text-lg font-semibold">The Simpro Solution</h3>
+                                <p class="mt-2 text-sm">A scalable platform that removes bottlenecks, enabling 20-50% revenue growth and future expansion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="bg-white py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-base font-semibold leading-7 text-blue-600">The Solution</h2>
+                    <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Your End-to-End Operating System</p>
+                    <p class="mt-6 text-lg leading-8 text-gray-600">Simpro is purpose-built for multi-trade leaders like you. We provide the structure, control, and efficiency to scale your business without compromising the quality that defines your brand.</p>
+                    <blockquote class="mt-8 border-l-4 border-blue-500 pl-4 italic text-gray-700">
+                        "We didn't have to adapt to Simpro; Simpro would adapt to us."
+                        <footer class="text-sm text-gray-500 mt-2">- Southwest Industrial Electric, a Simpro Customer</footer>
+                    </blockquote>
+                </div>
+
+                <div class="mt-16">
+                    <div class="relative">
+                        <div class="absolute w-full h-1 bg-gray-200 top-1/2 -translate-y-1/2"></div>
+                        <div class="relative flex justify-between items-start">
+                            <div class="text-center w-1/5">
+                                <div class="mx-auto w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold ring-8 ring-white">1</div>
+                                <p class="mt-4 font-semibold">Quote & Win</p>
+                                <p class="text-sm text-gray-600">Create accurate quotes in minutes, not hours.</p>
+                            </div>
+                            <div class="text-center w-1/5">
+                                <div class="mx-auto w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold ring-8 ring-white">2</div>
+                                <p class="mt-4 font-semibold">Schedule & Dispatch</p>
+                                <p class="text-sm text-gray-600">Optimize your team with visual, drag-and-drop scheduling.</p>
+                            </div>
+                            <div class="text-center w-1/5">
+                                <div class="mx-auto w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold ring-8 ring-white">3</div>
+                                <p class="mt-4 font-semibold">Execute in the Field</p>
+                                <p class="text-sm text-gray-600">Empower techs with the Simpro Mobile app.</p>
+                            </div>
+                            <div class="text-center w-1/5">
+                                <div class="mx-auto w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold ring-8 ring-white">4</div>
+                                <p class="mt-4 font-semibold">Invoice & Get Paid</p>
+                                <p class="text-sm text-gray-600">Automate invoicing and get paid faster.</p>
+                            </div>
+                            <div class="text-center w-1/5">
+                                <div class="mx-auto w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold ring-8 ring-white">5</div>
+                                <p class="mt-4 font-semibold">Report & Grow</p>
+                                <p class="mt-4 text-sm text-gray-600">Gain real-time business intelligence to make data-driven decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-base font-semibold leading-7 text-blue-600">Quantifiable Business Impact</h2>
+                    <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Your Projected ROI with Simpro</p>
+                    <p class="mt-6 text-lg leading-8 text-gray-600">This is not just an investment in software; it's an investment in measurable growth, profitability, and efficiency, based on results from businesses just like yours.</p>
+                </div>
+                <div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold text-center mb-4">Accelerate Cash Flow</h3>
+                        <p class="text-sm text-gray-600 text-center mb-4">Reduce payment cycles from over 60 days to under 30 days, freeing up significant working capital.</p>
+                        <div class="chart-container">
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold text-center mb-4">Boost Administrative Efficiency</h3>
+                         <p class="text-sm text-gray-600 text-center mb-4">Cut time spent on manual tasks like invoicing by up to 90%, reclaiming over $100,000 in annual capacity.</p>
+                        <div class="chart-container">
+                            <canvas id="adminEfficiencyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold text-center mb-4">Unlock Revenue Growth</h3>
+                        <p class="text-sm text-gray-600 text-center mb-4">Remove operational bottlenecks to achieve a realistic 20-50% increase in annual revenue.</p>
+                        <div class="chart-container">
+                            <canvas id="revenueGrowthChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold text-center mb-4">Enhance Field Productivity</h3>
+                        <p class="text-sm text-gray-600 text-center mb-4">Empower technicians to potentially double their daily job capacity with Simpro Mobile.</p>
+                        <div class="chart-container">
+                            <canvas id="fieldProductivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="partnership" class="bg-white py-20 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-base font-semibold leading-7 text-blue-600">A Partnership For Your Future</h2>
+                    <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Your Success is Our Business</p>
+                    <p class="mt-6 text-lg leading-8 text-gray-600">A business that prides itself on installing the best deserves to run on the best. We are a long-term partner invested in your growth, not just a product for today.</p>
+                </div>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-8">
+                        <div class="text-4xl mb-4">🤝</div>
+                        <h3 class="text-lg font-semibold text-gray-900">Dedicated Onboarding</h3>
+                        <p class="mt-2 text-base text-gray-600">A structured implementation process to ensure a smooth transition and rapid time-to-value.</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-4xl mb-4">🎧</div>
+                        <h3 class="text-lg font-semibold text-gray-900">Comprehensive Support</h3>
+                        <p class="mt-2 text-base text-gray-600">Expert support available via phone, email, and chat to help you every step of the way.</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-4xl mb-4">🎓</div>
+                        <h3 class="text-lg font-semibold text-gray-900">Continuous Learning</h3>
+                        <p class="mt-2 text-base text-gray-600">Extensive training resources and a vibrant user community to share best practices and drive innovation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-2xl font-bold">Ready to build the future of your business?</p>
+            <p class="mt-2 text-gray-400">Let's schedule a deeper dive into the areas that matter most to you and your team.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + (context.dataset.unit || '');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            };
+            
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) return label;
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            new Chart(document.getElementById('cashFlowChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Current State', 'With Simpro'],
+                    datasets: [{
+                        label: 'Payment Cycle (Days)',
+                        data: [60, 25],
+                        backgroundColor: ['#ef4444', '#22c55e'],
+                        borderColor: ['#dc2626', '#16a34a'],
+                        borderWidth: 1,
+                        unit: ' Days'
+                    }]
+                },
+                options: chartOptions
+            });
+
+            new Chart(document.getElementById('adminEfficiencyChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Manual Admin Time', 'Reclaimed Time (90%)'],
+                    datasets: [{
+                        label: 'Time Allocation',
+                        data: [10, 90],
+                        backgroundColor: ['#f97316', '#3b82f6'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: { ...chartOptions, plugins: { ...chartOptions.plugins, legend: { position: 'bottom' } }, scales: {} }
+            });
+
+            new Chart(document.getElementById('revenueGrowthChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Potential Annual Revenue Growth'],
+                    datasets: [{
+                        label: 'Low Estimate',
+                        data: [20],
+                        backgroundColor: '#84cc16',
+                    }, {
+                        label: 'High Estimate',
+                        data: [50],
+                        backgroundColor: '#4d7c0f',
+                    }]
+                },
+                options: { ...chartOptions, plugins: { ...chartOptions.plugins, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.raw}%` } } }, scales: { y: { ticks: { callback: (v) => `${v}%` } } } }
+            });
+            
+            new Chart(document.getElementById('fieldProductivityChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Jobs per Day per Technician'],
+                    datasets: [{
+                        label: 'Current Capacity',
+                        data: [1],
+                        backgroundColor: '#a855f7',
+                    }, {
+                        label: 'Potential with Simpro',
+                        data: [2],
+                        backgroundColor: '#6b21a8',
+                    }]
+                },
+                options: { ...chartOptions, indexAxis: 'y', scales: { x: { title: { display: true, text: 'Relative Job Capacity' } } } }
+            });
+
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
